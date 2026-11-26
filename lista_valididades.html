@@ -148,7 +148,7 @@
   .topline{
     display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px;
   }
-  .date{font-size:13px;font-weight:750;letter-spacing:.05px}
+  .date{font-size:17px;font-weight:850;letter-spacing:.05px;line-height:1.2}
   .status{
     flex:0 0 auto;border-radius:999px;padding:4px 8px;font-size:10px;
     font-weight:750;white-space:nowrap;
@@ -1603,7 +1603,7 @@ function render(){
     const img=getPhoto(record);
     const store=record.loja_nome || getStore(record);
 
-    return `<article class="item ${days===0?'today':''}" role="button" tabindex="0" data-record-id="${escapeHtml(record.id)}">
+    return `<article class="item ${st.kind==='normal'?'safe':st.kind}" role="button" tabindex="0" data-record-id="${escapeHtml(record.id)}">
       <div class="photo">${img
         ? `<img src="${escapeHtml(img)}" alt="" loading="lazy" decoding="async">`
         : `<span>□</span>`}</div>
