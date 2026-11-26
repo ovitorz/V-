@@ -49,6 +49,38 @@ th{color:#6b7280;font-size:12px;text-transform:uppercase}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .saved{color:#166534;font-weight:700}
 .notice{background:#f3f4f6;border-radius:9px;padding:12px 14px;margin-bottom:15px;font-size:13px;color:#4b5563}
+.analysis-intro{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:15px;margin-bottom:18px;color:#4b5563;font-size:13px;line-height:1.5}
+.analysis-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 13px;margin-bottom:16px;border-bottom:1px solid #e5e7eb}
+.analysis-tab{white-space:nowrap;border:1px solid #e5e7eb;background:#fff;color:#596273;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer}
+.analysis-tab.active{background:#fff2e5;border-color:#f3c28e;color:#a95613}
+.analysis-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.analysis-kpi{border:1px solid #e8ebef;border-radius:11px;padding:14px;background:#fff;min-width:0}
+.analysis-kpi .k-label{font-size:12px;color:#77808c;margin-bottom:7px}
+.analysis-kpi .k-value{font-size:23px;font-weight:800;color:#202936;overflow-wrap:anywhere}
+.analysis-kpi .k-sub{font-size:11px;color:#89919b;margin-top:4px}
+.analysis-list{display:flex;flex-direction:column;gap:9px}
+.analysis-product{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:11px;align-items:center;padding:12px;border:1px solid #e8ebef;border-radius:11px;background:#fff;cursor:pointer;text-align:left;width:100%;color:inherit}
+.analysis-product:hover,.analysis-product.selected{border-color:#e6a15f;background:#fffaf5}
+.analysis-rank{width:32px;height:32px;border-radius:9px;background:#f2f4f7;display:grid;place-items:center;font-weight:800;color:#596273}
+.analysis-product-name{font-weight:750;font-size:14px;overflow-wrap:anywhere}
+.analysis-product-meta{font-size:11px;color:#818a96;margin-top:4px}
+.analysis-qty{text-align:right;font-size:16px;font-weight:800;white-space:nowrap}
+.analysis-detail{border:1px solid #e8ebef;border-radius:12px;padding:15px;margin-top:15px}
+.analysis-detail h3{margin:0 0 5px;font-size:17px}
+.analysis-bars{display:flex;flex-direction:column;gap:12px;margin-top:13px}
+.analysis-bar-row{display:grid;grid-template-columns:minmax(90px,140px) minmax(50px,1fr) 38px;gap:10px;align-items:center;font-size:12px}
+.analysis-track{height:10px;background:#eef1f4;border-radius:20px;overflow:hidden}
+.analysis-fill{height:100%;background:#e58a36;border-radius:20px}
+.analysis-empty{padding:22px;text-align:center;color:#707987;background:#f8fafc;border:1px dashed #dce1e7;border-radius:10px;font-size:13px}
+.analysis-note{font-size:12px;color:#7b8490;line-height:1.5;margin-top:12px}
+.analysis-search{width:100%;max-width:420px;border:1px solid #d7dce2;border-radius:9px;padding:11px 12px;font-size:14px;margin-bottom:13px}
+.analysis-store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.analysis-store{border:1px solid #e8ebef;border-radius:11px;padding:13px}
+.analysis-store strong{display:block;font-size:14px;margin-bottom:5px}
+.analysis-store .store-number{font-size:21px;font-weight:800}
+.analysis-store .store-hint{font-size:11px;color:#828b97;margin-top:3px}
+@media(max-width:700px){.analysis-kpis{grid-template-columns:1fr 1fr}.analysis-store-grid{grid-template-columns:1fr}.analysis-product{grid-template-columns:32px minmax(0,1fr) auto;padding:10px}.analysis-bar-row{grid-template-columns:90px minmax(35px,1fr) 30px;gap:7px}}
+@media(max-width:420px){.analysis-kpis{grid-template-columns:1fr 1fr}.analysis-kpi{padding:11px}.analysis-kpi .k-value{font-size:20px}}
 @media(max-width:850px){
 .main{padding:16px}.cards,.store-grid{grid-template-columns:1fr}
 .cost-row{grid-template-columns:1fr 1fr}
@@ -105,7 +137,7 @@ th{color:#6b7280;font-size:12px;text-transform:uppercase}
     <input id="month" class="month" type="month">
   </div>
 
-  <div class="cards">
+  <div class="cards" id="summaryCards">
     <div class="card"><div class="label">Total de perdas</div><div class="value" id="totalLoss">R$ 0,00</div></div>
     <div class="card"><div class="label">Unidades perdidas</div><div class="value" id="totalUnits">0</div></div>
     <div class="card"><div class="label">Custos pendentes</div><div class="value" id="pendingCount">0</div></div>
@@ -115,6 +147,7 @@ th{color:#6b7280;font-size:12px;text-transform:uppercase}
     <div class="tabs">
       <button id="tabReport" class="tab active" onclick="showTab('report')">Relatório</button>
       <button id="tabCosts" class="tab" onclick="showTab('costs')">Custos</button>
+      <button id="tabAnalysis" class="tab" onclick="showTab('analysis')">Análise</button>
     </div>
 
     <div id="reportTab">
@@ -128,6 +161,20 @@ th{color:#6b7280;font-size:12px;text-transform:uppercase}
         O custo é preenchido uma vez por <strong>produto + data da perda</strong> e será usado para calcular as perdas de todas as lojas naquela data.
       </div>
       <div id="costList" class="cost-list"></div>
+    </div>
+
+    <div id="analysisTab" style="display:none">
+      <div class="analysis-intro"><strong>Análise baseada nos registros de perdas.</strong> Compare quantidades, frequência e evolução dos produtos. Como o aplicativo ainda não controla estoque, os resultados mostram unidades registradas — não uma taxa de perda sobre o estoque.</div>
+      <div class="analysis-tabs">
+        <button class="analysis-tab active" id="analysisTabProducts" onclick="showAnalysisSection('products')">Produtos</button>
+        <button class="analysis-tab" id="analysisTabStores" onclick="showAnalysisSection('stores')">Lojas</button>
+        <button class="analysis-tab" id="analysisTabTrend" onclick="showAnalysisSection('trend')">Evolução</button>
+        <button class="analysis-tab" id="analysisTabOverview" onclick="showAnalysisSection('overview')">Visão geral</button>
+      </div>
+      <div id="analysisProducts"></div>
+      <div id="analysisStores" style="display:none"></div>
+      <div id="analysisTrend" style="display:none"></div>
+      <div id="analysisOverview" style="display:none"></div>
     </div>
   </section>
 </main>
@@ -177,6 +224,9 @@ let lossData = [...losses];
 let currentUsuario = null;
 let currentLojaId = null;
 let currentPerfil = null;
+let analysisSelectedProductKey = null;
+let analysisProductSearch = '';
+let availableStores = [];
 
 async function loadCurrentUser(){
   const {data,error}=await supabaseClient.auth.getSession();
@@ -211,6 +261,18 @@ async function loadCurrentUser(){
   currentLojaId=u.loja_id;
   currentPerfil=u.perfil;
   return true;
+}
+
+async function loadStoresForAnalysis(){
+  let query=supabaseClient.from('lojas').select('id,nome').order('nome',{ascending:true});
+  if(currentPerfil==='gerente') query=query.eq('id',currentLojaId);
+  const {data,error}=await query;
+  if(error){
+    console.warn('Não foi possível carregar a lista completa de lojas para a análise:',error);
+    availableStores=[];
+    return;
+  }
+  availableStores=(data||[]).map(x=>({id:x.id,name:x.nome}));
 }
 
 async function loadLossesFromSupabase(){
@@ -321,6 +383,142 @@ function render(){
   if(!Object.keys(byStore).length) stores.innerHTML='<div class="empty">Nenhuma perda registrada neste mês.</div>';
 
   renderCosts(data);
+  renderAnalysis(data);
+}
+
+function escapeHtml(value){
+  return String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function productIdentity(x){
+  return x.productId!=null ? 'id:'+x.productId : 'name:'+String(x.product||'').trim().toLocaleLowerCase('pt-BR');
+}
+
+function aggregateProducts(data){
+  const groups=new Map();
+  data.forEach(x=>{
+    const id=productIdentity(x);
+    if(!groups.has(id)) groups.set(id,{key:id,product:x.product||'Produto não identificado',productId:x.productId,qty:0,records:0,stores:new Set(),dates:new Set(),byStore:{},items:[]});
+    const g=groups.get(id);
+    g.qty+=Number(x.qty)||0;
+    g.records+=1;
+    g.stores.add(x.store||'Loja não identificada');
+    g.dates.add(x.date);
+    g.byStore[x.store||'Loja não identificada']=(g.byStore[x.store||'Loja não identificada']||0)+(Number(x.qty)||0);
+    g.items.push(x);
+  });
+  return [...groups.values()].sort((a,b)=>b.qty-a.qty||b.records-a.records||a.product.localeCompare(b.product,'pt-BR'));
+}
+
+function analysisEmpty(message){return `<div class="analysis-empty">${escapeHtml(message)}</div>`;}
+
+function renderAnalysis(data){
+  const products=aggregateProducts(data);
+  window.analysisProducts=products;
+  if(!products.some(p=>p.key===analysisSelectedProductKey)) analysisSelectedProductKey=products[0]?.key||null;
+  renderAnalysisProducts(products);
+  renderAnalysisStores(data,products);
+  renderAnalysisTrend();
+  renderAnalysisOverview(data,products);
+}
+
+function renderAnalysisProducts(products){
+  const root=document.getElementById('analysisProducts');
+  if(!products.length){root.innerHTML=analysisEmpty('Nenhuma perda registrada neste período.');return;}
+  const filtered=products.filter(p=>p.product.toLocaleLowerCase('pt-BR').includes(analysisProductSearch));
+  const max=products[0]?.qty||1;
+  const rows=filtered.map((p,i)=>`
+    <button class="analysis-product ${p.key===analysisSelectedProductKey?'selected':''}" onclick="selectAnalysisProduct(${products.indexOf(p)})">
+      <span class="analysis-rank">${products.indexOf(p)+1}º</span>
+      <span><span class="analysis-product-name">${escapeHtml(p.product)}</span><span class="analysis-product-meta">${p.records} registro(s) · ${p.stores.size} loja(s)</span></span>
+      <span class="analysis-qty">${p.qty} <small>un.</small></span>
+    </button>`).join('');
+  const selected=products.find(p=>p.key===analysisSelectedProductKey);
+  let detail='';
+  if(selected){
+    const comparisonByStore={};
+    availableStores.forEach(store=>{comparisonByStore[store.name]=selected.byStore[store.name]||0;});
+    Object.entries(selected.byStore).forEach(([name,qty])=>{if(!(name in comparisonByStore))comparisonByStore[name]=qty;});
+    const storeRows=Object.entries(comparisonByStore).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));
+    const maxStore=Math.max(1,...storeRows.map(x=>x[1]));
+    const firstDate=selected.items.map(x=>x.date).sort()[0];
+    const lastDate=selected.items.map(x=>x.date).sort().slice(-1)[0];
+    detail=`<div class="analysis-detail">
+      <h3>${escapeHtml(selected.product)}</h3>
+      <div class="small">Detalhamento no período selecionado</div>
+      <div class="analysis-kpis" style="margin:13px 0 4px">
+        <div class="analysis-kpi"><div class="k-label">Unidades perdidas</div><div class="k-value">${selected.qty}</div></div>
+        <div class="analysis-kpi"><div class="k-label">Registros de perda</div><div class="k-value">${selected.records}</div></div>
+        <div class="analysis-kpi"><div class="k-label">Lojas com registro</div><div class="k-value">${selected.stores.size}</div></div>
+      </div>
+      <strong style="font-size:13px">Comparação por loja</strong>
+      <div class="analysis-bars">${storeRows.map(([name,qty])=>`<div class="analysis-bar-row"><span>${escapeHtml(name)}</span><div class="analysis-track"><div class="analysis-fill" style="width:${qty/maxStore*100}%"></div></div><strong>${qty}</strong></div>`).join('')}</div>
+      <div class="analysis-note">Primeiro registro no período: ${fmtDate(firstDate)} · Último registro: ${fmtDate(lastDate)}. A comparação mostra quantidades registradas, sem considerar estoque ou vendas.</div>
+    </div>`;
+  }
+  root.innerHTML=`<input class="analysis-search" type="search" placeholder="Buscar produto..." value="${escapeHtml(analysisProductSearch)}" oninput="searchAnalysisProducts(this.value)">
+    <div class="analysis-list">${rows||analysisEmpty('Nenhum produto encontrado com esse nome.')}</div>${detail}`;
+}
+
+function selectAnalysisProduct(index){
+  const p=window.analysisProducts?.[index];
+  if(!p)return;
+  analysisSelectedProductKey=p.key;
+  renderAnalysisProducts(window.analysisProducts||[]);
+}
+
+function searchAnalysisProducts(value){
+  analysisProductSearch=String(value||'').trim().toLocaleLowerCase('pt-BR');
+  const products=window.analysisProducts||[];
+  const root=document.getElementById('analysisProducts');
+  const filtered=products.filter(p=>p.product.toLocaleLowerCase('pt-BR').includes(analysisProductSearch));
+  const max=products[0]?.qty||1;
+  const rows=filtered.map(p=>`<button class="analysis-product ${p.key===analysisSelectedProductKey?'selected':''}" onclick="selectAnalysisProduct(${products.indexOf(p)})"><span class="analysis-rank">${products.indexOf(p)+1}º</span><span><span class="analysis-product-name">${escapeHtml(p.product)}</span><span class="analysis-product-meta">${p.records} registro(s) · ${p.stores.size} loja(s)</span></span><span class="analysis-qty">${p.qty} <small>un.</small></span></button>`).join('');
+  const selected=products.find(p=>p.key===analysisSelectedProductKey);
+  // Mantém o detalhamento do produto selecionado enquanto o usuário pesquisa.
+  const detail=selected?root.querySelector('.analysis-detail')?.outerHTML||'':'';
+  root.innerHTML=`<input class="analysis-search" type="search" placeholder="Buscar produto..." value="${escapeHtml(analysisProductSearch)}" oninput="searchAnalysisProducts(this.value)"><div class="analysis-list">${rows||analysisEmpty('Nenhum produto encontrado com esse nome.')}</div>${detail}`;
+}
+
+function renderAnalysisStores(data,products){
+  const root=document.getElementById('analysisStores');
+  if(!data.length){root.innerHTML=analysisEmpty('Nenhuma perda registrada neste período.');return;}
+  const groups={};
+  availableStores.forEach(store=>{groups[store.name]={qty:0,records:0,products:new Map()};});
+  data.forEach(x=>{const name=x.store||'Loja não identificada';if(!groups[name])groups[name]={qty:0,records:0,products:new Map()};groups[name].qty+=Number(x.qty)||0;groups[name].records++;const k=productIdentity(x);groups[name].products.set(k,(groups[name].products.get(k)||0)+(Number(x.qty)||0));});
+  const sorted=Object.entries(groups).sort((a,b)=>b[1].qty-a[1].qty);
+  const max=sorted[0]?.[1].qty||1;
+  root.innerHTML=`<div class="analysis-intro">Comparação das lojas pela quantidade absoluta de unidades registradas como perda no período. Uma quantidade maior não prova, sozinha, que a loja tenha uma taxa de perda maior.</div><div class="analysis-store-grid">${sorted.map(([name,g],i)=>`<div class="analysis-store"><strong>${i+1}º · ${escapeHtml(name)}</strong><div class="store-number">${g.qty} unidades</div><div class="store-hint">${g.records} registros · ${g.products.size} produtos diferentes</div><div class="analysis-track" style="margin-top:10px"><div class="analysis-fill" style="width:${g.qty/max*100}%"></div></div></div>`).join('')}</div>`;
+}
+
+function renderAnalysisTrend(){
+  const root=document.getElementById('analysisTrend');
+  const end=selectedMonth();
+  const [year,month]=end.split('-').map(Number);
+  const months=[];
+  for(let i=5;i>=0;i--){const d=new Date(year,month-1-i,1);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);}
+  const totals=months.map(m=>({month:m,qty:lossData.filter(x=>String(x.date||'').slice(0,7)===m).reduce((s,x)=>s+(Number(x.qty)||0),0),records:lossData.filter(x=>String(x.date||'').slice(0,7)===m).length}));
+  const max=Math.max(1,...totals.map(x=>x.qty));
+  const fmt=m=>{const [y,mo]=m.split('-');return `${mo}/${y.slice(2)}`;};
+  root.innerHTML=`<div class="analysis-intro">Evolução das unidades registradas nos seis meses até o mês selecionado. Meses sem registros aparecem com zero.</div><div class="analysis-detail"><strong>Unidades perdidas por mês</strong><div class="analysis-bars">${totals.map(x=>`<div class="analysis-bar-row"><span>${fmt(x.month)}</span><div class="analysis-track"><div class="analysis-fill" style="width:${x.qty/max*100}%"></div></div><strong>${x.qty}</strong></div>`).join('')}</div></div><div class="analysis-note">A comparação usa o histórico disponível para o usuário logado. Não representa percentual sobre estoque ou vendas.</div>`;
+}
+
+function renderAnalysisOverview(data,products){
+  const root=document.getElementById('analysisOverview');
+  const units=data.reduce((s,x)=>s+(Number(x.qty)||0),0);
+  const records=data.length;
+  const storeCount=new Set(data.map(x=>x.store)).size;
+  const top=products[0];
+  const frequent=[...products].sort((a,b)=>b.records-a.records||b.qty-a.qty)[0];
+  root.innerHTML=`<div class="analysis-kpis"><div class="analysis-kpi"><div class="k-label">Unidades perdidas</div><div class="k-value">${units}</div><div class="k-sub">No período selecionado</div></div><div class="analysis-kpi"><div class="k-label">Registros de perda</div><div class="k-value">${records}</div><div class="k-sub">Lançamentos realizados</div></div><div class="analysis-kpi"><div class="k-label">Produtos diferentes</div><div class="k-value">${products.length}</div><div class="k-sub">Com perda registrada</div></div></div><div class="analysis-detail"><strong>Resumo do período</strong><p class="small">Lojas com registros: <strong>${storeCount}</strong></p><p class="small">Produto com maior quantidade perdida: <strong>${top?escapeHtml(top.product)+' ('+top.qty+' unidades)':'Nenhum'}</strong></p><p class="small">Produto com mais registros: <strong>${frequent?escapeHtml(frequent.product)+' ('+frequent.records+' registros)':'Nenhum'}</strong></p></div>`;
+}
+
+function showAnalysisSection(section){
+  const sections=['products','stores','trend','overview'];
+  sections.forEach(name=>{
+    document.getElementById('analysis'+name.charAt(0).toUpperCase()+name.slice(1)).style.display=name===section?'block':'none';
+    document.getElementById('analysisTab'+name.charAt(0).toUpperCase()+name.slice(1)).classList.toggle('active',name===section);
+  });
 }
 
 function showStore(store,arr){
@@ -427,10 +625,16 @@ async function saveCost(i){
 
 function showTab(tab){
   const report=tab==='report';
+  const costs=tab==='costs';
+  const analysis=tab==='analysis';
   document.getElementById('reportTab').style.display=report?'block':'none';
-  document.getElementById('costsTab').style.display=report?'none':'block';
+  document.getElementById('costsTab').style.display=costs?'block':'none';
+  document.getElementById('analysisTab').style.display=analysis?'block':'none';
+  document.getElementById('summaryCards').style.display=analysis?'none':'grid';
   document.getElementById('tabReport').classList.toggle('active',report);
-  document.getElementById('tabCosts').classList.toggle('active',!report);
+  document.getElementById('tabCosts').classList.toggle('active',costs);
+  document.getElementById('tabAnalysis').classList.toggle('active',analysis);
+  if(analysis) showAnalysisSection('products');
 }
 
 document.getElementById('month').addEventListener('change',render);
@@ -439,6 +643,7 @@ document.getElementById('month').addEventListener('change',render);
   document.getElementById('month').value=currentLocalMonth();
   const ok=await loadCurrentUser();
   if(!ok) return;
+  await loadStoresForAnalysis();
   await loadLossesFromSupabase();
   render();
 })();
