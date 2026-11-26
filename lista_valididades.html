@@ -124,11 +124,14 @@
     cursor:pointer;-webkit-tap-highlight-color:transparent;
   }
   .item:active{transform:scale(.995)}
-  .item.today{
-    border:2px solid var(--orange);
-    box-shadow:0 0 0 2px rgba(242,140,0,.10),0 3px 10px rgba(242,140,0,.10);
-  }
-  .item.today .date{color:#b76500;font-weight:850}
+  .item.safe{border:1.5px solid #b9dfc2;background:#f2fbf4}
+  .item.safe .date{color:#26753b;font-weight:850}
+  .item.warning{border:1.5px solid #f3c98f;background:#fff8ed}
+  .item.warning .date{color:#a86613;font-weight:850}
+  .item.today{border:2px solid #e87516;background:#fff0df;box-shadow:0 0 0 2px rgba(232,117,22,.10),0 3px 10px rgba(232,117,22,.10)}
+  .item.today .date{color:#b84e08;font-weight:850}
+  .item.expired{border:1.5px solid #e6aaaa;background:#fff1f1}
+  .item.expired .date{color:#b42323;font-weight:850}
   .item{content-visibility:auto;contain-intrinsic-size:92px}
   .item::after{
     content:'›';align-self:center;color:#aaa;font-size:22px;padding-left:2px
@@ -151,9 +154,9 @@
     font-weight:750;white-space:nowrap;
   }
   .normal{color:#707070;background:#f1f1ef}
-  .warning{color:#966900;background:var(--yellow-bg)}
-  .today{color:#b76500;background:var(--orange-bg)}
-  .expired{color:var(--red);background:var(--red-bg)}
+  .warning{color:#a86613;background:#ffebc9}
+  .today{color:#b84e08;background:#ffd6ad}
+  .expired{color:#b42323;background:var(--red-bg)}
   .name{
     font-size:14px;font-weight:650;line-height:1.25;margin-bottom:3px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -925,7 +928,7 @@ function statusFor(days){
 
   }
 
-  if(days <= 10){
+  if(days <= 7){
 
     return {
       kind:'warning',
